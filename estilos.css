@@ -18,8 +18,8 @@ body {
 .cabecera-fija {
   position: sticky;
   top: 0;
-  z-index: 1000;              /* Asegura que quede siempre por encima del carrusel y demás contenido */
-  background-color: #ffffff;  /* Evita que el contenido del scroll se transparente por detrás */
+  z-index: 1000;
+  background-color: #ffffff; 
   width: 100%;
 }
 
@@ -107,6 +107,7 @@ body {
 }
 
 .menu {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2.5rem;
@@ -117,15 +118,17 @@ body {
   font-weight: 500;
 }
 
-.inicio {
+.menu-link {
   position: relative;
   display: inline-block;
   color: #191919;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 0.25s ease;
 }
 
-.inicio::after {
+/* Hover con ::after que se expande suavemente desde el centro */
+.menu-link::after {
   content: "";
   position: absolute;
   left: -10%;
@@ -133,12 +136,50 @@ body {
   bottom: -0.5rem;
   height: 0.1875rem;
   background-color: #c26b86;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.catalogo, .contacto {
+.menu-link:hover {
+  color: #c26b86;
+}
+
+/* En los botones NO activos, el hover muestra la línea rosa suave */
+.menu-link:not(.activo):hover::after {
+  transform: scaleX(1);
+}
+
+/* Estado activo */
+.menu-link.activo {
   color: #191919;
+  font-weight: 800;
+}
+
+/* Indicador rosa principal que se desliza entre páginas */
+.menu-indicador {
+  position: absolute;
+  height: 0.1875rem;
+  background-color: #c26b86;
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+}
+
+.recienllegados {
+  margin-left: auto;
+  margin-right: 5%;
+  color: #db7b9b;
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.recienllegados:hover {
+  color: #c26b86;
+  transform: translateX(3px);
 }
 
 .recienllegados {
@@ -150,98 +191,91 @@ body {
 }
 
 .carrusel-wrap {
-  position: relative;
-  margin-top: 0;
+position: relative;
+margin-top: 0;
 }
-
 .carrusel {
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
+display: flex;
+overflow-x: auto;
+overflow-y: hidden;
+scroll-snap-type: x mandatory;
+scroll-behavior: smooth;
+scrollbar-width: none;
 }
 .carrusel::-webkit-scrollbar { display: none; }
-
 .slide {
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: start;
-  display: flex;
-  aspect-ratio: 1920 / 340;
+flex: 0 0 100%;
+min-width: 0;
+scroll-snap-align: start;
+display: flex;
+aspect-ratio: 1920 / 340;
 }
-
 .textocarrusel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  flex: 0 0 50%;
-  min-width: 0;
-  padding: 8% 3%;
-  background-color: #e3bcc1;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+flex: 0 0 50%;
+min-width: 0;
+padding: 8% 3%;
+background-color: #e3bcc1;
 }
 .textocarrusel > * { margin: 0; }
-
 .t1, .t3 { font-size: clamp(0.8rem, 1.6vw, 1.5rem); }
 .t2 {
-  font-size: clamp(1.8rem, 4vw, 4rem);
-  font-weight: 700;
-  line-height: 1.05;
-  margin: 0.3rem 0;
+font-size: clamp(1.8rem, 4vw, 4rem);
+font-weight: 700;
+line-height: 1.05;
+margin: 0.3rem 0;
 }
 .t3 { margin-top: 0.3rem; }
-
 .botonexplorar {
-  margin-top: 0.8rem;
-  padding: 0.625rem 1.25rem;
-  border: none;
-  background-color: #c26b86;
-  color: #fff;
-  font-size: 1rem;
-  cursor: pointer;
+margin-top: 0.8rem;
+padding: 0.625rem 1.25rem;
+border: none;
+background-color: #c26b86;
+color: #fff;
+font-size: 1rem;
+cursor: pointer;
 }
-
 /* Imagen */
 .imagendiv1 {
-  flex: 0 0 50%;
-  min-width: 0;
+flex: 0 0 50%;
+min-width: 0;
 }
 .imagencarrusel {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: 50% 20%;
 }
-
-.imagencarrusel2 {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 80% 10%;
+.imagencarrusel2, .imagencarrusel3 {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: 80% 10%;
 }
 .controles {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.6rem;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 0.6rem;
+margin-top: 0.6rem;
 }
 .controles button {
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font-size: 1.2rem;
+background: none;
+border: 0;
+cursor: pointer;
+font-size: 1.2rem;
 }
 .dots { display: flex; gap: 0.4rem; }
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #e3bcc1;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #e3bcc1;
 }
 .dot.activo { background: #c26b86; }
 
@@ -268,7 +302,7 @@ body {
 margin-right: auto;
 }
 
-.marca1, .marca2, .marca3, .marca4 {
+.marca1, .marca2, .marca3 {
   color: #191919;
   text-decoration: none;
   font-weight: 500;
@@ -318,17 +352,16 @@ margin-right: auto;
   display: none;
 }
 
-/* El contenedor individual adopta el tamaño y scroll previo */
+
 .tarjeta-categoria {
   flex: 1;
   min-width: 16rem;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem; /* Separación entre la imagen y el botón */
+  gap: 0.5rem;
 }
 
-/* Las imágenes conservan su tamaño, posición y proporción */
 .cat1, .cat2, .cat3, .cat4 { 
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -336,7 +369,7 @@ margin-right: auto;
   display: block;
 }
 
-/* Estilo del botón / caja de texto */
+
 .boton-categoria {
   display: flex;
   justify-content: space-between;
@@ -346,15 +379,15 @@ margin-right: auto;
   padding: 0.5rem 0.75rem;
   font-weight: 800;
   cursor: pointer;
-  border-radius: 8px; /* Bordes un poco redondeados */
+  border-radius: 8px;
   background-color: transparent;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Efecto hover: fondo #db7b9b */
+
 .boton-categoria:hover {
   background-color: #db7b9b;
-  color: #ffffff; /* Texto en blanco para buen contraste */
+  color: #ffffff;
 }
 
 .flecha {

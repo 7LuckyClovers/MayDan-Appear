@@ -18,8 +18,8 @@ body {
 .cabecera-fija {
   position: sticky;
   top: 0;
-  z-index: 1000;              /* Asegura que quede siempre por encima del carrusel y demás contenido */
-  background-color: #ffffff;  /* Evita que el contenido del scroll se transparente por detrás */
+  z-index: 1000;
+  background-color: #ffffff;
   width: 100%;
 }
 
@@ -107,6 +107,7 @@ body {
 }
 
 .menu {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2.5rem;
@@ -117,15 +118,17 @@ body {
   font-weight: 500;
 }
 
-.contacto {
+.menu-link {
   position: relative;
   display: inline-block;
   color: #191919;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 0.25s ease;
 }
 
-.contacto::after {
+/* Hover con ::after que se expande suavemente desde el centro */
+.menu-link::after {
   content: "";
   position: absolute;
   left: -10%;
@@ -133,13 +136,38 @@ body {
   bottom: -0.5rem;
   height: 0.1875rem;
   background-color: #c26b86;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.inicio, .catalogo {
-  color: #191919;
-  text-decoration: none;
-  font-weight: 600;
+.menu-link:hover {
+  color: #c26b86;
 }
+
+/* En los botones NO activos, el hover muestra la línea rosa suave */
+.menu-link:not(.activo):hover::after {
+  transform: scaleX(1);
+}
+
+/* Estado activo */
+.menu-link.activo {
+  color: #191919;
+  font-weight: 800;
+}
+
+/* Indicador rosa principal que se desliza entre páginas */
+.menu-indicador {
+  position: absolute;
+  height: 0.1875rem;
+  background-color: #c26b86;
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+}
+
 
 .recienllegados {
   margin-left: auto;
@@ -150,7 +178,7 @@ body {
 }
 
 
-/* ================= PÁGINA DE CONTACTO ================= */
+
 .contacto-main {
   width: 100%;
   padding: 2.5rem 5% 4rem 5%;
@@ -175,7 +203,7 @@ body {
   font-weight: 400;
 }
 
-/* Sección superior: 2 columnas */
+
 .contacto-superior {
   display: grid;
   grid-template-columns: 36% 1fr;
@@ -283,7 +311,7 @@ body {
   color: #666666;
 }
 
-/* Columna derecha: Formulario */
+
 .contacto-formulario-wrap {
   padding-left: 3rem;
 }
@@ -656,7 +684,7 @@ body {
   display: block;
 }
 
-/* ================= RESPONSIVE ================= */
+
 @media (max-width: 900px) {
   .contacto-superior {
     grid-template-columns: 1fr;

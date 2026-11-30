@@ -1,34 +1,399 @@
 const todosLosProductos = [
-  { id: 1, nombre: "Remera Básica Algodón Pima", marca: "Marca 01", categoria: "Remeras", genero: "Unisex", precio: 85000, tallas: ["S", "M", "L", "XL"], color: "Blanco", colores: ["blanco", "negro", "gris"], descripcion: "Remera cuello redondo 100% algodón peinado, suave y fresca para el calor.", imagen: "" },
-  { id: 2, nombre: "Remera Oversize Estampa Urbana", marca: "Marca 04", categoria: "Remeras", genero: "Unisex", precio: 115000, tallas: ["M", "L", "XL"], color: "Negro", colores: ["negro", "blanco", "rosa"], descripcion: "Corte amplio con diseño minimalista en la espalda y tela gruesa.", imagen: "" },
-  { id: 3, nombre: "Chomba Piqué Clásica", marca: "Marca 02", categoria: "Remeras", genero: "Hombre", precio: 135000, tallas: ["S", "M", "L", "XL"], color: "Azul Marino", colores: ["azul", "blanco", "verde"], descripcion: "Chomba tipo polo con botones nacarados, ideal para un look casual elegante.", imagen: "" },
-  { id: 4, nombre: "Top Crop Ribb", marca: "Marca 01", categoria: "Remeras", genero: "Mujer", precio: 75000, tallas: ["XS", "S", "M"], color: "Verde Salvia", colores: ["verde", "blanco", "rosa"], descripcion: "Top ajustado de tela acanalada elástica, súper cómodo.", imagen: "" },
-  { id: 5, nombre: "Remera Manga Larga Henley", marca: "Marca 04", categoria: "Remeras", genero: "Hombre", precio: 125000, tallas: ["M", "L", "XL"], color: "Gris Melange", colores: ["gris", "negro", "azul"], descripcion: "Remera con tres botones en el cuello y puños ajustados.", imagen: "" },
-  { id: 6, nombre: "Camisa de Lino Manga Corta", marca: "Marca 01", categoria: "Camisas", genero: "Hombre", precio: 195000, tallas: ["S", "M", "L", "XL"], color: "Beige", colores: ["beige", "blanco", "azul"], descripcion: "Camisa fresca de mezcla de lino y algodón, perfecta para días calurosos.", imagen: "" },
-  { id: 7, nombre: "Camisa Oxford Formal", marca: "Marca 02", categoria: "Camisas", genero: "Hombre", precio: 220000, tallas: ["38", "40", "42", "44"], color: "Celeste", colores: ["azul", "blanco"], descripcion: "Camisa manga larga de corte slim fit para oficina o eventos.", imagen: "" },
-  { id: 8, nombre: "Blusa Satinada Cuello en V", marca: "Marca 03", categoria: "Camisas", genero: "Mujer", precio: 165000, tallas: ["S", "M", "L"], color: "Champagne", colores: ["beige", "rosa", "blanco"], descripcion: "Blusa liviana con caída fluida y acabado satinado elegante.", imagen: "" },
-  { id: 9, nombre: "Camisa Leñadora a Cuadros", marca: "Marca 04", categoria: "Camisas", genero: "Unisex", precio: 180000, tallas: ["S", "M", "L", "XL"], color: "Rojo y Negro", colores: ["rojo", "negro"], descripcion: "Camisa de franela suave, ideal para usar abierta sobre una remera básica.", imagen: "" },
-  { id: 10, nombre: "Jean Mom Fit Tiro Alto", marca: "Marca 02", categoria: "Pantalones", genero: "Mujer", precio: 245000, tallas: ["36", "38", "40", "42"], color: "Azul Clásico", colores: ["azul", "negro"], descripcion: "Jean rígido de tiro alto con corte relajado en las piernas.", imagen: "" },
-  { id: 11, nombre: "Jean Slim Fit Elástico", marca: "Marca 02", categoria: "Pantalones", genero: "Hombre", precio: 235000, tallas: ["38", "40", "42", "44", "46"], color: "Azul Oscuro", colores: ["azul", "gris", "negro"], descripcion: "Pantalón de mezclilla con 2% de elastano para mayor comodidad al moverse.", imagen: "" },
-  { id: 12, nombre: "Pantalón Cargo Gabardina", marca: "Marca 04", categoria: "Pantalones", genero: "Unisex", precio: 260000, tallas: ["S", "M", "L", "XL"], color: "Verde Militar", colores: ["verde", "beige", "negro"], descripcion: "Pantalón resistente con seis bolsillos funcionales y puño ajustable.", imagen: "" },
-  { id: 13, nombre: "Pantalón Chino Clásico", marca: "Marca 01", categoria: "Pantalones", genero: "Hombre", precio: 210000, tallas: ["38", "40", "42", "44"], color: "Caqui", colores: ["beige", "azul", "negro"], descripcion: "Pantalón de gabardina fina, versátil para trabajo o salidas.", imagen: "" },
-  { id: 14, nombre: "Pantalón Palazzo de Lino", marca: "Marca 03", categoria: "Pantalones", genero: "Mujer", precio: 230000, tallas: ["S", "M", "L"], color: "Blanco Hueso", colores: ["blanco", "beige", "rosa"], descripcion: "Pantalón ancho de pierna recta con elástico en la cintura y lazo.", imagen: "" },
-  { id: 15, nombre: "Short de Jean Desflecado", marca: "Marca 02", categoria: "Shorts y Polleras", genero: "Mujer", precio: 145000, tallas: ["36", "38", "40", "42"], color: "Celeste", colores: ["azul", "blanco"], descripcion: "Short tiro alto con ruedo desflecado y cinco bolsillos.", imagen: "" },
-  { id: 16, nombre: "Bermuda Chino de Algodón", marca: "Marca 01", categoria: "Shorts y Polleras", genero: "Hombre", precio: 155000, tallas: ["38", "40", "42", "44"], color: "Azul Marino", colores: ["azul", "beige", "gris"], descripcion: "Bermuda por encima de la rodilla, fresca y fácil de combinar.", imagen: "" },
-  { id: 17, nombre: "Pollera Midi Plisada", marca: "Marca 03", categoria: "Shorts y Polleras", genero: "Mujer", precio: 185000, tallas: ["S", "M", "L"], color: "Rosa Palo", colores: ["rosa", "blanco", "negro"], descripcion: "Pollera debajo de la rodilla con cintura elástica y pliegues definidos.", imagen: "" },
-  { id: 18, nombre: "Minifalda de Ecocuero", marca: "Marca 04", categoria: "Shorts y Polleras", genero: "Mujer", precio: 160000, tallas: ["XS", "S", "M", "L"], color: "Negro", colores: ["negro", "rojo"], descripcion: "Falda corta tiro alto con cierre trasero invisible y forro interior.", imagen: "" },
-  { id: 19, nombre: "Vestido Solero Floral", marca: "Marca 03", categoria: "Vestidos", genero: "Mujer", precio: 225000, tallas: ["S", "M", "L"], color: "Rosa", colores: ["rosa", "blanco", "beige"], descripcion: "Vestido corto de breteles finos con tela viscosa súper fresca.", imagen: "" },
-  { id: 20, nombre: "Vestido Camisero de Poplin", marca: "Marca 01", categoria: "Vestidos", genero: "Mujer", precio: 270000, tallas: ["S", "M", "L", "XL"], color: "Blanco", colores: ["blanco", "beige", "azul"], descripcion: "Vestido con botones frontales, cuello camisero y cinturón de tela.", imagen: "" },
-  { id: 21, nombre: "Vestido Midi de Fiesta", marca: "Marca 03", categoria: "Vestidos", genero: "Mujer", precio: 380000, tallas: ["S", "M", "L"], color: "Bordo", colores: ["rojo", "rosa", "negro"], descripcion: "Vestido elegante con tajo lateral y escote drapeado para eventos nocturnos.", imagen: "" },
-  { id: 22, nombre: "Vestido Tejido Acanalado", marca: "Marca 01", categoria: "Vestidos", genero: "Mujer", precio: 210000, tallas: ["S", "M", "L"], color: "Marrón", colores: ["beige", "negro", "verde"], descripcion: "Vestido al cuerpo de manga corta en hilo liviano.", imagen: "" },
-  { id: 23, nombre: "Buzo Hoodie Canguro", marca: "Marca 04", categoria: "Abrigos", genero: "Unisex", precio: 240000, tallas: ["S", "M", "L", "XL"], color: "Gris Topo", colores: ["gris", "negro", "rosa"], descripcion: "Buzo con capucha forrada y bolsillo canguro en algodón frizado.", imagen: "" },
-  { id: 24, nombre: "Campera de Jean Clásica", marca: "Marca 02", categoria: "Abrigos", genero: "Unisex", precio: 320000, tallas: ["S", "M", "L", "XL"], color: "Azul Medio", colores: ["azul", "negro"], descripcion: "Chaqueta denim atemporal con botones metálicos y bolsillos en el pecho.", imagen: "" },
-  { id: 25, nombre: "Campera Puffer Acolchada", marca: "Marca 04", categoria: "Abrigos", genero: "Unisex", precio: 390000, tallas: ["M", "L", "XL"], color: "Negro", colores: ["negro", "gris", "verde"], descripcion: "Campera térmica liviana, resistente al viento y lluvia leve.", imagen: "" },
-  { id: 26, nombre: "Blazer Estructurado", marca: "Marca 03", categoria: "Abrigos", genero: "Mujer", precio: 340000, tallas: ["S", "M", "L"], color: "Camel", colores: ["beige", "negro", "rosa"], descripcion: "Saco tipo blazer con hombreras sutiles y forro interno completo.", imagen: "" },
-  { id: 27, nombre: "Suéter Cuello Redondo Tejido", marca: "Marca 01", categoria: "Abrigos", genero: "Hombre", precio: 215000, tallas: ["M", "L", "XL"], color: "Verde Botella", colores: ["verde", "azul", "gris"], descripcion: "Pulóver suave de punto fino, ideal para media estación o debajo de sacos.", imagen: "" },
-  { id: 28, nombre: "Calza Deportiva Compresión", marca: "Marca 04", categoria: "Deportivo", genero: "Mujer", precio: 150000, tallas: ["S", "M", "L"], color: "Negro", colores: ["negro", "rosa", "gris"], descripcion: "Legging de tiro alto con tela opaca de secado rápido y bolsillo oculto.", imagen: "" },
-  { id: 29, nombre: "Short Deportivo Dry-Fit", marca: "Marca 02", categoria: "Deportivo", genero: "Hombre", precio: 110000, tallas: ["S", "M", "L", "XL"], color: "Gris Oscuro", colores: ["gris", "negro", "azul"], descripcion: "Short liviano con tela respirable y cintura elástica con cordón.", imagen: "" },
-  { id: 30, nombre: "Rompevientos Deportivo", marca: "Marca 04", categoria: "Deportivo", genero: "Unisex", precio: 255000, tallas: ["S", "M", "L", "XL"], color: "Azul Eléctrico", colores: ["azul", "negro", "blanco"], descripcion: "Campera ultra liviana con capucha y detalles reflectivos para correr.", imagen: "" }
+  // === NICE (https://www.niceshop.com.py/) ===
+  {
+    id: 1,
+    nombre: "Remera M/C Studio Blanco",
+    marca: "Nice",
+    categoria: "Remeras",
+    genero: "Mujer",
+    precio: 149900,
+    tallas: ["XS", "S", "M", "L", "XL"],
+    color: "Blanco",
+    colores: ["blanco"],
+    descripcion: "Remera manga corta de la línea Studio en tono blanco clásico, ideal para looks casuales o de oficina.",
+    imagen: "https://niceshop.com.py/storage/sku/nice-remera-remera-mc-studio-blanco-1-1-1792698689.jpg"
+  },
+  {
+    id: 2,
+    nombre: "Top Dama S/M Negro",
+    marca: "Nice",
+    categoria: "Remeras",
+    genero: "Mujer",
+    precio: 149900,
+    tallas: ["XS", "S", "M", "L"],
+    color: "Negro",
+    colores: ["negro"],
+    descripcion: "Top sin mangas de la línea Trendy en color negro, versátil para combinar con jeans o pantalones sastreros.",
+    imagen: "https://niceshop.com.py/storage/sku/general-top-top-dama-sm-negro-1-1-1778167059.jpg"
+  },
+  {
+    id: 3,
+    nombre: "Blusa M/C Office",
+    marca: "Nice",
+    categoria: "Camisas",
+    genero: "Mujer",
+    precio: 189900,
+    tallas: ["S", "M", "L"],
+    color: "Blanco",
+    colores: ["blanco", "beige"],
+    descripcion: "Blusa manga corta de la línea Office con corte prolijo y tela liviana, pensada para jornadas laborales.",
+    imagen: "https://niceshop.com.py/storage/sku/nice-blusa-blusa-mc-office-2-1-1794489695-e8592626.jpg"
+  },
+  {
+    id: 4,
+    nombre: "Blusa Top Dama Estampada",
+    marca: "Nice",
+    categoria: "Camisas",
+    genero: "Mujer",
+    precio: 169900,
+    tallas: ["S", "M", "L"],
+    color: "Negro Floral",
+    colores: ["negro", "rosa", "verde"],
+    descripcion: "Blusa sin mangas de tela ligera y fresca, con escote halter anudado al cuello y estampado floral vibrante.",
+    imagen: "https://niceshop.com.py/storage/sku/general-blusa-blusa-top-dama-2-1-1760885596.jpg"
+  },
+  {
+    id: 5,
+    nombre: "Jean Straight Studio",
+    marca: "Nice",
+    categoria: "Pantalones",
+    genero: "Mujer",
+    precio: 173940,
+    tallas: ["36", "38", "40", "42"],
+    color: "Azul Medio",
+    colores: ["azul"],
+    descripcion: "Jean corte recto (straight fit) en denim azul medio de acabado suave, con bolsillos funcionales y costuras a tono.",
+    imagen: "https://niceshop.com.py/storage/sku/nice-pantalon-pantstraight-studio-jeans-1-1-1792523313.jpg"
+  },
+  {
+    id: 6,
+    nombre: "Pantalón Cargo Dama Crudo",
+    marca: "Nice",
+    categoria: "Pantalones",
+    genero: "Mujer",
+    precio: 359900,
+    tallas: ["S", "M", "L"],
+    color: "Crudo",
+    colores: ["beige"],
+    descripcion: "Pantalón cargo de corte recto en tono crudo neutro, confeccionado en rayón con spandex y bolsillos laterales amplios.",
+    imagen: "https://niceshop.com.py/storage/sku/general-pantalon-pantalon-cargo-dama-1-1-1757612371.jpg"
+  },
+  {
+    id: 7,
+    nombre: "Short Rojo Dama",
+    marca: "Nice",
+    categoria: "Shorts y Polleras",
+    genero: "Mujer",
+    precio: 155940,
+    tallas: ["36", "38", "40", "42"],
+    color: "Rojo",
+    colores: ["rojo"],
+    descripcion: "Short femenino de tiro cómodo en color rojo intenso, ideal para looks frescos de verano.",
+    imagen: "https://niceshop.com.py/storage/sku/general-short-short-rojo-dama-1-1-1774619505.jpg"
+  },
+  {
+    id: 8,
+    nombre: "Bermuda Dama Jeans",
+    marca: "Nice",
+    categoria: "Shorts y Polleras",
+    genero: "Mujer",
+    precio: 89900,
+    tallas: ["36", "38", "40"],
+    color: "Azul Denim",
+    colores: ["azul"],
+    descripcion: "Bermuda clásica de mezclilla con calce cómodo para el día a día.",
+    imagen: "https://niceshop.com.py/storage/sku/general-bermuda-bermuda-dama-jeans-1-1-1729186210.jpg"
+  },
+  {
+    id: 9,
+    nombre: "Vestido Shape Broderie",
+    marca: "Nice",
+    categoria: "Vestidos",
+    genero: "Mujer",
+    precio: 323940,
+    tallas: ["S", "M", "L"],
+    color: "Blanco",
+    colores: ["blanco"],
+    descripcion: "Vestido femenino de la línea Shape confeccionado en tela broderie con textura delicada y caída fresca.",
+    imagen: "https://niceshop.com.py/storage/sku/general-vestido-vestido-shape-broderie-3-1-1784296446.jpg"
+  },
+  {
+    id: 10,
+    nombre: "Chaleco Shape Broderie",
+    marca: "Nice",
+    categoria: "Abrigos",
+    genero: "Mujer",
+    precio: 239900,
+    tallas: ["M", "L", "XL"],
+    color: "Blanco",
+    colores: ["blanco"],
+    descripcion: "Chaleco ligero en tela blanca con bordado tipo broderie, ideal para usar en capas o días cálidos.",
+    imagen: "https://niceshop.com.py/storage/sku/general-chaleco-chaleco-shape-2-1-1765577679.jpg"
+  },
+
+  // === KALUA (https://www.kalua.com.py/) ===
+  {
+    id: 11,
+    nombre: "Remera Cropped de Viscosa Satinada",
+    marca: "Kalua",
+    categoria: "Remeras",
+    genero: "Mujer",
+    precio: 106000,
+    tallas: ["S", "M", "L"],
+    color: "Azul Marino",
+    colores: ["azul"],
+    descripcion: "Remera mangas cortas de corte cropped en viscosa satinada con acabado brillante, fluida y detalles en espalda.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/R534_2.jpg?v=1776286991&width=1946"
+  },
+  {
+    id: 12,
+    nombre: "Remera de Viscosa Melange con Serigrafía",
+    marca: "Kalua",
+    categoria: "Remeras",
+    genero: "Mujer",
+    precio: 81200,
+    tallas: ["S", "M", "L"],
+    color: "Bordo Melange",
+    colores: ["rojo", "azul", "verde", "negro", "gris"],
+    descripcion: "Remera básica mangas cortas cuello V confeccionada en viscosa melange (96% viscosa, 4% elastano).",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/R417-BRM-2.jpg?v=1787250774"
+  },
+  {
+    id: 13,
+    nombre: "Blusa de Viscosa con Vivo Estampado y Volados",
+    marca: "Kalua",
+    categoria: "Camisas",
+    genero: "Mujer",
+    precio: 91000,
+    tallas: ["S", "M", "L"],
+    color: "Beige",
+    colores: ["beige", "negro"],
+    descripcion: "Blusa casual liviana confeccionada en viscosa suave con detalles de vivo estampado y volados.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/N077-BG.jpg?v=1764592856"
+  },
+  {
+    id: 14,
+    nombre: "Bermuda de Moletón Light",
+    marca: "Kalua",
+    categoria: "Shorts y Polleras",
+    genero: "Unisex",
+    precio: 111300,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Gris Melange",
+    colores: ["gris", "rojo", "negro", "azul"],
+    descripcion: "Bermuda de moletón light (96% viscosa, 4% elastano) con bolsillos laterales, pretina engomada y cordón.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/E115-GM-1.jpg?v=1760561269&width=1000"
+  },
+  {
+    id: 15,
+    nombre: "Short de Moletón Light con Bolsillos",
+    marca: "Kalua",
+    categoria: "Shorts y Polleras",
+    genero: "Mujer",
+    precio: 95200,
+    tallas: ["S", "M", "L"],
+    color: "Fucsia",
+    colores: ["rosa", "negro", "azul", "gris"],
+    descripcion: "Short de tiro alto confeccionado en moletón de viscosa y elastano, con bolsillos laterales y cordón ajustable.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/E105_-_FC.jpg?v=1785338970&width=1000"
+  },
+  {
+    id: 16,
+    nombre: "Enterizo de Moletón Light con Cinto",
+    marca: "Kalua",
+    categoria: "Vestidos",
+    genero: "Mujer",
+    precio: 172200,
+    tallas: ["S", "M", "L"],
+    color: "Negro",
+    colores: ["negro"],
+    descripcion: "Enterizo casual de moletón light con escote redondo y cinto en la cintura para un calce favorecedor.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/N088-NG-1.jpg?v=1763990790"
+  },
+  {
+    id: 17,
+    nombre: "Canguro de Moletón Básico con Capucha",
+    marca: "Kalua",
+    categoria: "Abrigos",
+    genero: "Unisex",
+    precio: 186200,
+    tallas: ["M", "L", "XL"],
+    color: "Marfil Claro",
+    colores: ["beige", "blanco"],
+    descripcion: "Buzo canguro de moletón con capucha forrada, bolsillos laterales y serigrafía frontal.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/G230-MFC-2.jpg?v=1780335727"
+  },
+  {
+    id: 18,
+    nombre: "Campera Básica de Moletón con Cierre",
+    marca: "Kalua",
+    categoria: "Abrigos",
+    genero: "Unisex",
+    precio: 179200,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Bordo",
+    colores: ["rojo", "azul", "gris", "negro"],
+    descripcion: "Campera básica de moletón (50% algodón, 50% poliéster) con cierre frontal, ideal para uso diario o deportivo.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/G133-BR-1.jpg?v=1760560370&width=1000"
+  },
+  {
+    id: 19,
+    nombre: "Calza de Lycra de Algodón Cintura Alta",
+    marca: "Kalua",
+    categoria: "Deportivo",
+    genero: "Mujer",
+    precio: 123900,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Negro",
+    colores: ["negro", "rojo", "azul", "gris", "verde"],
+    descripcion: "Calza deportiva de cintura alta (93% algodón, 7% elastano) diseñada para brindar confort y libertad de movimiento.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/P238_NG.png?v=1760561794"
+  },
+  {
+    id: 20,
+    nombre: "Campera de Microfibra con Capucha",
+    marca: "Kalua",
+    categoria: "Deportivo",
+    genero: "Mujer",
+    precio: 167300,
+    tallas: ["L", "XL"],
+    color: "Verde Musgo",
+    colores: ["verde", "negro", "rojo"],
+    descripcion: "Campera deportiva de microfibra liviana con capucha, cuello alto, bolsillos y ruedo irregular moderno.",
+    imagen: "https://www.kalua.com.py/cdn/shop/files/G217-VMU-1.jpg?v=1776950975"
+  },
+
+  // === RONDINA / ESTILO SUR (https://www.estilosur.com.py/rondina) ===
+  {
+    id: 21,
+    nombre: "Remera con Serigrafía Negro",
+    marca: "Rondina",
+    categoria: "Remeras",
+    genero: "Mujer",
+    precio: 110400,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Negro",
+    colores: ["negro"],
+    descripcion: "Remera casual de corte relajado con estampado serigráfico frontal, suave y cómoda para todo el día.",
+    imagen: "https://f.fcdn.app/imgs/7a6097/www.estilosur.com.py/gimspy/ad41/original/catalogo/RO91545NEG_RO91545NEG_1/1500-1500/remera-con-serigrafia-remera-con-serigrafia.jpg"
+  },
+  {
+    id: 22,
+    nombre: "Crop Top de Viscolycra",
+    marca: "Rondina",
+    categoria: "Remeras",
+    genero: "Mujer",
+    precio: 135200,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Negro",
+    colores: ["negro", "blanco"],
+    descripcion: "Crop top cuello redondo confeccionado en viscolycra elástica, ideal para looks casuales u office.",
+    imagen: "https://f.fcdn.app/imgs/88a62a/www.estilosur.com.py/gimspy/4a2c/original/catalogo/ro91683_neg_2/1500-1500/crop-top-negro.jpg"
+  },
+  {
+    id: 23,
+    nombre: "Blusa Estampada de Rayón",
+    marca: "Rondina",
+    categoria: "Camisas",
+    genero: "Mujer",
+    precio: 129000,
+    tallas: ["S", "M", "L"],
+    color: "Estampado",
+    colores: ["beige", "negro", "azul"],
+    descripcion: "Blusa casual de rayón estampado, liviana y fresca para combinar en días de calor.",
+    imagen: "https://f.fcdn.app/imgs/8f66ec/www.estilosur.com.py/gimspy/7eaa/original/catalogo/RO91215EST_RO91215EST_1/1500-1500/blusa-estampada-blusa-estampada.jpg"
+  },
+  {
+    id: 24,
+    nombre: "Palazzo de Rayón Estampado",
+    marca: "Rondina",
+    categoria: "Pantalones",
+    genero: "Mujer",
+    precio: 108500,
+    tallas: ["S", "M", "L"],
+    color: "Estampado",
+    colores: ["beige", "negro"],
+    descripcion: "Pantalón palazzo casual confeccionado en rayón fluido, amplio y súper cómodo.",
+    imagen: "https://f.fcdn.app/imgs/e3450e/www.estilosur.com.py/gimspy/c1fc/original/catalogo/RO91672EST_RO91672EST_1/1500-1500/palazzo-de-rayon-palazzo-de-rayon.jpg"
+  },
+  {
+    id: 25,
+    nombre: "Falda Casual con Bolsillos",
+    marca: "Rondina",
+    categoria: "Shorts y Polleras",
+    genero: "Mujer",
+    precio: 149000,
+    tallas: ["36", "38", "40", "42"],
+    color: "Blanco",
+    colores: ["blanco"],
+    descripcion: "Falda casual blanca con bolsillos funcionales y calce favorecedor.",
+    imagen: "https://f.fcdn.app/imgs/bfe132/www.estilosur.com.py/gimspy/8211/original/catalogo/RO91286BLA_RO91286BLA_1/1500-1500/falda-falda.jpg"
+  },
+  {
+    id: 26,
+    nombre: "Vestido Largo de Rayón",
+    marca: "Rondina",
+    categoria: "Vestidos",
+    genero: "Mujer",
+    precio: 189000,
+    tallas: ["S", "M", "L"],
+    color: "Azul Estampado",
+    colores: ["azul", "blanco"],
+    descripcion: "Vestido largo de rayón suave y liviano con caída fluida, ideal para un look veraniego con estilo.",
+    imagen: "https://f.fcdn.app/imgs/ae55d7/www.estilosur.com.py/gimspy/92f2/original/catalogo/RO91213EAZ_RO91213EAZ_1/1500-1500/vestido-largo-vestido-largo.jpg"
+  },
+  {
+    id: 27,
+    nombre: "Vestido Estampado Maxi Solera",
+    marca: "Rondina",
+    categoria: "Vestidos",
+    genero: "Mujer",
+    precio: 181300,
+    tallas: ["S", "M", "L"],
+    color: "Rosa Estampado",
+    colores: ["rosa", "beige"],
+    descripcion: "Vestido largo tipo maxi solera con estampa fresca de verano.",
+    imagen: "https://f.fcdn.app/imgs/62c2a4/www.estilosur.com.py/gimspy/df7b/original/catalogo/RO91751ERO_RO91751ERO_1/1500-1500/vestido-estampado-vestido-estampado.jpg"
+  },
+  {
+    id: 28,
+    nombre: "Sweater de Hilo Cuello Redondo",
+    marca: "Rondina",
+    categoria: "Abrigos",
+    genero: "Mujer",
+    precio: 167200,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Beige",
+    colores: ["beige"],
+    descripcion: "Sweater casual de hilo tejido con cuello redondo, ideal para media estación.",
+    imagen: "https://f.fcdn.app/imgs/f8eec6/www.estilosur.com.py/gimspy/2c6e/original/catalogo/RO91136EBE_RO91136EBE_1/1500-1500/sweater-de-hilo-sweater-de-hilo.jpg"
+  },
+  {
+    id: 29,
+    nombre: "Jogger de Supplex Masculino",
+    marca: "Rondina",
+    categoria: "Deportivo",
+    genero: "Hombre",
+    precio: 239200,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Negro",
+    colores: ["negro"],
+    descripcion: "Jogger deportivo RND confeccionado en supplex de alta elasticidad, resistencia y ajuste cómodo.",
+    imagen: "https://f.fcdn.app/imgs/ba5d92/www.estilosur.com.py/gimspy/81c5/original/catalogo/RD100077NEG_RD100077NEG_1/1500-1500/jogger-de-supplex-jogger-de-supplex.jpg"
+  },
+  {
+    id: 30,
+    nombre: "Calza Térmica Masculina RND",
+    marca: "Rondina",
+    categoria: "Deportivo",
+    genero: "Hombre",
+    precio: 135000,
+    tallas: ["S", "M", "L", "XL"],
+    color: "Negro",
+    colores: ["negro"],
+    descripcion: "Calza térmica masculina confeccionada en tejido suave y abrigado, ideal para entrenamientos en días frescos.",
+    imagen: "https://f.fcdn.app/imgs/fe84f9/www.estilosur.com.py/gimspy/f9a8/original/catalogo/RD100020NEG_RD100020NEG_1/1500-1500/calza-termica-calza-termica.jpg"
+  }
 ];
 
 const mapaColoresHex = {
@@ -111,7 +476,6 @@ function aplicarFiltros() {
   mostrarProductos(resultado);
 }
 
-// 2. Dibujar tarjetas + paginación
 function mostrarProductos(lista) {
   grid.innerHTML = "";
   contador.textContent = `${lista.length} ${lista.length === 1 ? "prenda" : "prendas"}`;
@@ -181,7 +545,6 @@ function mostrarProductos(lista) {
     grid.appendChild(card);
   });
 
-  // Evento de corazones de favoritos
   grid.querySelectorAll(".btn-favorito").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = Number(btn.dataset.id);
@@ -201,7 +564,6 @@ function mostrarProductos(lista) {
   dibujarPaginacion(totalPaginas);
 }
 
-// 3. Paginación inferior (1 2 3 →)
 function dibujarPaginacion(totalPaginas) {
   paginacionBox.innerHTML = "";
   if (totalPaginas <= 1) return;
@@ -233,7 +595,6 @@ function dibujarPaginacion(totalPaginas) {
   }
 }
 
-// 4. Botones superiores de categorías sincronizados con checkboxes
 botonesFiltro.forEach((boton) => {
   boton.addEventListener("click", () => {
     botonesFiltro.forEach((b) => b.classList.remove("activo"));
@@ -254,7 +615,6 @@ botonesFiltro.forEach((boton) => {
   });
 });
 
-// 5. Checkboxes de la barra lateral
 checkboxes.forEach((chk) => {
   chk.addEventListener("change", () => {
     const tipo = chk.dataset.tipo;
@@ -280,7 +640,6 @@ checkboxes.forEach((chk) => {
   });
 });
 
-// 6. Círculos de color
 circulosColor.forEach((circulo) => {
   circulo.addEventListener("click", () => {
     const color = circulo.dataset.color;
@@ -293,14 +652,12 @@ circulosColor.forEach((circulo) => {
   });
 });
 
-// 7. Acordeón de la barra lateral (abrir/cerrar grupos)
 document.querySelectorAll(".filtro-grupo-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.parentElement.classList.toggle("cerrado");
   });
 });
 
-// 8. Rango de precio
 function actualizarSliderPrecio(quien) {
   let minVal = Number(inputPrecioMin.value);
   let maxVal = Number(inputPrecioMax.value);
@@ -334,7 +691,6 @@ function actualizarSliderPrecio(quien) {
 inputPrecioMin.addEventListener("input", () => actualizarSliderPrecio("min"));
 inputPrecioMax.addEventListener("input", () => actualizarSliderPrecio("max"));
 
-// 9. Botón Limpiar todo
 btnLimpiar.addEventListener("click", () => {
   marcasSel.clear();
   categoriasSel.clear();
@@ -355,7 +711,6 @@ btnLimpiar.addEventListener("click", () => {
   actualizarSliderPrecio("min");
 });
 
-// 10. Desplegable "Ordenar por"
 const dropdownOrden = document.getElementById("dropdown-orden");
 if (dropdownOrden) {
   const boton = dropdownOrden.querySelector(".dropdown-boton");
@@ -384,7 +739,6 @@ if (dropdownOrden) {
   });
 }
 
-// 11. Buscador de la cabecera
 if (inputBusqueda) {
   inputBusqueda.addEventListener("input", (e) => {
     textoBusqueda = e.target.value.trim().toLowerCase();
@@ -402,5 +756,4 @@ if (formBusqueda) {
   });
 }
 
-// Iniciar todo
 actualizarSliderPrecio("min");

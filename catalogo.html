@@ -43,19 +43,19 @@
   <hr class="linea1">
 
   <!-- BARRA DE MENÚ -->
-  <nav class="menu">
-    <a href="index.html" class="inicio">Inicio</a>
-    <a href="catalogo.html" class="catalogo">Catálogo</a>
-    <a href="contacto.html" class="contacto">Contacto</a>
-    <a href="recienllegados.html" class="recienllegados">Recién Llegados ↗</a>
-  </nav>
-
+<nav class="menu" id="menuPrincipal">
+  <a href="index.html" class="menu-link">Inicio</a>
+  <a href="catalogo.html" class="menu-link activo">Catálogo</a>
+  <a href="contacto.html" class="menu-link">Contacto</a>
+  <a href="recienllegados.html" class="recienllegados">Recién Llegados ↗</a>
+  <span class="menu-indicador" aria-hidden="true"></span>
+</nav>
 </div>
 
 
 <main class="catalogo-seccion">
 
-  <!-- Cabecera superior: Título + Contador + Ordenar por -->
+
   <div class="catalogo-top-bar">
     <h1 class="catalogo-titulo">Nuestro Catálogo</h1>
 
@@ -80,7 +80,7 @@
 
 
 
-  <!-- Diseño en 2 columnas: Barra lateral izquierda + Grilla de prendas -->
+  
   <div class="catalogo-layout">
 
     <!-- BARRA LATERAL DE FILTROS -->
@@ -97,10 +97,9 @@
           <span class="filtro-flecha">⌃</span>
         </button>
         <div class="filtro-contenido">
-          <label class="filtro-checkbox-label"><input type="checkbox" class="filtro-check" data-tipo="marca" value="Marca 01"> Marca 01</label>
-          <label class="filtro-checkbox-label"><input type="checkbox" class="filtro-check" data-tipo="marca" value="Marca 02"> Marca 02</label>
-          <label class="filtro-checkbox-label"><input type="checkbox" class="filtro-check" data-tipo="marca" value="Marca 03"> Marca 03</label>
-          <label class="filtro-checkbox-label"><input type="checkbox" class="filtro-check" data-tipo="marca" value="Marca 04"> Marca 04</label>
+<label><input type="checkbox" class="filtro-check" data-tipo="marca" value="Nice"> Nice</label>
+<label><input type="checkbox" class="filtro-check" data-tipo="marca" value="Kalua"> Kalua</label>
+<label><input type="checkbox" class="filtro-check" data-tipo="marca" value="Rondina"> Rondina</label>
         </div>
       </div>
 
@@ -191,7 +190,7 @@
       </div>
     </aside>
 
-    <!-- ZONA PRINCIPAL DE PRENDAS + PAGINACIÓN -->
+
     <section class="catalogo-principal">
       <div id="grid-productos" class="catalogo-grid"></div>
       <div id="paginacion" class="paginacion"></div>
@@ -231,7 +230,7 @@
       <h3 class="footer-titulo">La empresa</h3>
       <ul class="footer-lista">
         <li>
-          <a href="#" class="footer-boton">
+          <a href="nosotros.html" class="footer-boton">
             <span>Sobre nosotros</span>
             <span class="footer-flecha">&#10132;</span>
           </a>
@@ -293,6 +292,7 @@
 </footer>
 
 <script src="catalogo.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>
 

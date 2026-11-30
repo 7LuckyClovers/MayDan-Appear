@@ -43,16 +43,17 @@
   <hr class="linea1">
 
   <!-- BARRA DE MENÚ -->
-  <nav class="menu">
-    <a href="index.html" class="inicio">Inicio</a>
-    <a href="catalogo.html" class="catalogo">Catálogo</a>
-    <a href="contacto.html" class="contacto activo">Contacto</a>
-    <a href="recienllegados.html" class="recienllegados">Recién Llegados ↗</a>
-  </nav>
+<nav class="menu" id="menuPrincipal">
+  <a href="index.html" class="menu-link">Inicio</a>
+  <a href="catalogo.html" class="menu-link">Catálogo</a>
+  <a href="contacto.html" class="menu-link activo">Contacto</a>
+  <a href="recienllegados.html" class="recienllegados">Recién Llegados ↗</a>
+  <span class="menu-indicador" aria-hidden="true"></span>
+</nav>
 
 </div>
 
-<!-- CONTENIDO PRINCIPAL DE CONTACTO -->
+<!-- CONTENIDO PRINCIPAL-->
 <main class="contacto-main">
 
   <!-- Encabezado de página -->
@@ -206,7 +207,7 @@
       </div>
     </div>
 
-    <!-- Tarjeta rosa: Atención 100% online -->
+    <!-- Tarjeta rosa -->
     <article class="tarjeta-info tarjeta-rosa">
       <div class="tarjeta-icono" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -220,7 +221,7 @@
       </a>
     </article>
 
-    <!-- Tarjeta negra: WhatsApp -->
+    <!-- Tarjeta negra -->
     <article class="tarjeta-info tarjeta-negra">
       <div class="tarjeta-icono" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -270,7 +271,7 @@
       <h3 class="footer-titulo">La empresa</h3>
       <ul class="footer-lista">
         <li>
-          <a href="#" class="footer-boton">
+          <a href="nosotros.html" class="footer-boton">
             <span>Sobre nosotros</span>
             <span class="footer-flecha">&#10132;</span>
           </a>
@@ -331,7 +332,6 @@
 </footer>
 
 <script>
-  // Acordeón de Preguntas Frecuentes
   document.querySelectorAll('.faq-pregunta').forEach((boton) => {
     boton.addEventListener('click', () => {
       const item = boton.closest('.faq-item');
@@ -351,7 +351,7 @@
     });
   });
 
-  // Feedback al enviar el formulario
+
   const formContacto = document.getElementById('form-contacto');
   const formEstado = document.getElementById('form-estado');
 
@@ -361,6 +361,8 @@
     formContacto.reset();
   });
 </script>
+
+<script src="menu.js"></script>
 
 </body>
 </html>

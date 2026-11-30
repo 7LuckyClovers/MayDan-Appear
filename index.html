@@ -43,17 +43,20 @@
   <hr class="linea1">
 
   <!-- BARRA DE MENÚ -->
-  <nav class="menu">
-    <a href="index.html" class="inicio">Inicio</a>
-    <a href="catalogo.html" class="catalogo">Catálogo</a>
-    <a href="contacto.html" class="contacto">Contacto</a>
-    <a href="recienllegados.html" class="recienllegados">Recién Llegados ↗</a>
-  </nav>
+
+<nav class="menu" id="menuPrincipal">
+  <a href="index.html" class="menu-link activo">Inicio</a>
+  <a href="catalogo.html" class="menu-link">Catálogo</a>
+  <a href="contacto.html" class="menu-link">Contacto</a>
+  <a href="recienllegados.html" class="recienllegados">Recién Llegados ↗</a>
+  <span class="menu-indicador" aria-hidden="true"></span>
+</nav>
 
 </div>
 
 
-   <!-- TODO: 4) CARRUSEL -->
+
+ <!-- TODO: 4) CARRUSEL -->
 <section class="carrusel-wrap">
   <div class="carrusel" id="carrusel">
 
@@ -66,7 +69,7 @@
         <button class="botonexplorar">Ver promos ↗</button>
       </div>
       <div class="imagendiv1">
-        <img class="imagencarrusel" src="carrusel1.png" alt="Imagen del carrusel 1">
+        <img class="imagencarrusel" src="https://images.pexels.com/photos/7337007/pexels-photo-7337007.jpeg">
       </div>
     </div>
 
@@ -90,7 +93,7 @@
         <button class="botonexplorar">Ver liquidación ↗</button>
       </div>
       <div class="imagendiv1">
-        <img class="imagencarrusel2" src="carrusel2.jpg" alt="Imagen del carrusel 2">
+        <img class="imagencarrusel3" src="https://images.pexels.com/photos/7138971/pexels-photo-7138971.jpeg" alt="Imagen del carrusel 2">
       </div>
     </div>
 
@@ -108,34 +111,77 @@
   const slides = carrusel.querySelectorAll('.slide');
   const dotsBox = document.getElementById('dots');
 
-  slides.forEach(() => {
+  slides.forEach((_, n) => {
     const d = document.createElement('span');
     d.className = 'dot';
+    d.onclick = () => {
+      irASlide(n);
+      reiniciarAutoplay();
+    };
     dotsBox.appendChild(d);
   });
   const dots = dotsBox.querySelectorAll('.dot');
 
+  function getIndiceActual() {
+    if (!carrusel.clientWidth) return 0;
+    return Math.round(carrusel.scrollLeft / carrusel.clientWidth);
+  }
+
   function actualizar() {
-    const i = Math.round(carrusel.scrollLeft / carrusel.clientWidth);
+    const i = getIndiceActual();
     dots.forEach((d, n) => d.classList.toggle('activo', n === i));
   }
+
+  function irASlide(indice) {
+    carrusel.scrollTo({
+      left: indice * carrusel.clientWidth,
+      behavior: 'smooth'
+    });
+  }
+
+  function siguienteSlide() {
+    const actual = getIndiceActual();
+    const siguiente = (actual + 1) % slides.length;
+    irASlide(siguiente);
+  }
+
+  function anteriorSlide() {
+    const actual = getIndiceActual();
+    const anterior = (actual - 1 + slides.length) % slides.length;
+    irASlide(anterior);
+  }
+
+  let intervalo;
+  function iniciarAutoplay() {
+    intervalo = setInterval(siguienteSlide, 3000);
+  }
+
+  function reiniciarAutoplay() {
+    clearInterval(intervalo);
+    iniciarAutoplay();
+  }
+
   carrusel.addEventListener('scroll', actualizar);
   actualizar();
+  iniciarAutoplay();
 
-  document.getElementById('next').onclick = () =>
-    carrusel.scrollBy({ left: carrusel.clientWidth, behavior: 'smooth' });
-  document.getElementById('prev').onclick = () =>
-    carrusel.scrollBy({ left: -carrusel.clientWidth, behavior: 'smooth' });
+  document.getElementById('next').onclick = () => {
+    siguienteSlide();
+    reiniciarAutoplay();
+  };
+
+  document.getElementById('prev').onclick = () => {
+    anteriorSlide();
+    reiniciarAutoplay();
+  };
 </script>
-
 <hr class="linea2">
 
 <nav class="barramarcas">
   <p class="titulomarca">EXPLORÁ POR MARCA</p>
   <a href="marcas.html" class="marca1">Kalua</a>
-  <a href="marcas.html" class="marca2">Rondina</a>
-  <a href="marcas.html" class="marca3">Hola</a>
-  <a href="marcas.html" class="marca4">Ejemplo</a>
+  <a href="marcas.html" class="marca2">Nice</a>
+  <a href="marcas.html" class="marca3">Rondina</a>
   <a href="catalogo.html" class="vermas">Ver todas ↗</a>
 </nav>
 
@@ -214,7 +260,7 @@
       <h3 class="footer-titulo">La empresa</h3>
       <ul class="footer-lista">
         <li>
-          <a href="#" class="footer-boton">
+          <a href="nosotros.html" class="footer-boton">
             <span>Sobre nosotros</span>
             <span class="footer-flecha">&#10132;</span>
           </a>
@@ -273,6 +319,9 @@
     </div>
   </div>
 </footer>
+
+
+<script src="menu.js"></script>
 
 </body>
 </html>
